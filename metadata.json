@@ -1,0 +1,354 @@
+{
+	"name": "Floating Movie Scene",
+	"slug": "floating-movie-scene",
+	"version": 1,
+	"description": "Your product demo presented like a launch trailer: a floating screen drifts on a dark 3D stage while volumetric spotlights sweep across it, dust hangs in the beams, and a soft reflection pools on the floor. Slow cinematic camera drift; scroll pushes the camera in.",
+	"dependencies": [
+		"three"
+	],
+	"authorName": "@ybouane",
+	"authorUrl": "https://x.com/ybouane",
+	"tags": [
+		"three",
+		"3d",
+		"cinematic",
+		"screen",
+		"video",
+		"spotlight",
+		"volumetric",
+		"product",
+		"launch",
+		"saas"
+	],
+	"category": "Product",
+	"featured": true,
+	"poster": "/images/heroes/floating-movie-scene.png",
+	"install": {
+		"package": "@crazygl/hero-floating-movie-scene"
+	},
+	"config": {
+		"managedWidth": true,
+		"innerWidth": 1100,
+		"managedHeight": true,
+		"defaultHeight": 760,
+		"styleInheritance": "none",
+		"usesCanvas": true,
+		"usesWebGL": true,
+		"usesThree": true,
+		"pointerTracking": true,
+		"resizeTracking": true,
+		"scrollTracking": false,
+		"supportsImages": true,
+		"supportsTransparency": false,
+		"interactive": true,
+		"supportsFontCustomization": true,
+		"interactivityModes": [
+			"pointer",
+			"scroll",
+			"none"
+		],
+		"interactivity": "pointer"
+	},
+	"customizer": {
+		"sections": [
+			{
+				"label": "Content",
+				"fields": [
+					{
+						"id": "contentType",
+						"label": "Content Type",
+						"type": "select",
+						"default": "heading",
+						"options": [
+							{
+								"label": "Heading",
+								"value": "heading"
+							},
+							{
+								"label": "Two Columns",
+								"value": "two-columns"
+							},
+							{
+								"label": "Custom",
+								"value": "custom"
+							}
+						]
+					},
+					{
+						"id": "heading",
+						"label": "Heading",
+						"type": "text",
+						"default": "Roll the\nlaunch tape.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "subheading",
+						"label": "Subheading",
+						"type": "textarea",
+						"default": "Your demo, staged like a film premiere. Sweeping spotlights, drifting dust, a screen that floats in the dark.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "media",
+						"label": "Media",
+						"type": "media",
+						"default": "",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "column1",
+						"label": "Column 1",
+						"type": "node",
+						"default": "<h2>Premiere energy</h2><p>Volumetric spotlights sweep the stage on a slow cinematic cycle.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "column2",
+						"label": "Column 2",
+						"type": "node",
+						"default": "<h2>Drop in your demo</h2><p>Any screenshot or product video plays on the floating screen.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "content",
+						"label": "Content",
+						"type": "node",
+						"default": "<h1>Roll the launch tape.</h1>",
+						"showWhen": {
+							"contentType": "custom"
+						}
+					}
+				]
+			},
+			{
+				"label": "Screen",
+				"fields": [
+					{
+						"id": "screenMedia",
+						"label": "Screen Media (image / video)",
+						"type": "media",
+						"default": "https://crazygl.com/samples/screenshot-video-editor-dark.avif",
+						"description": "Image or video shown on the floating screen. Video URLs (mp4/webm/mov) play muted + looped via VideoTexture. The screen aspect is derived from the media automatically."
+					},
+					{
+						"id": "screenScale",
+						"label": "Screen Scale",
+						"type": "slider",
+						"default": 1.0,
+						"min": 0.5,
+						"max": 1.8,
+						"step": 0.05,
+						"description": "Overall size of the floating screen. Sweet spot 0.9\u20131.2."
+					},
+					{
+						"id": "screenX",
+						"label": "Screen X Offset",
+						"type": "slider",
+						"default": 0,
+						"min": -2,
+						"max": 2,
+						"step": 0.05,
+						"unit": "world",
+						"description": "Push the screen left/right so heading copy can sit opposite."
+					},
+					{
+						"id": "screenY",
+						"label": "Screen Y Offset",
+						"type": "slider",
+						"default": 0,
+						"min": -2,
+						"max": 2,
+						"step": 0.05,
+						"unit": "world",
+						"description": "Raise/lower the floating screen."
+					},
+					{
+						"id": "screenTilt",
+						"label": "Screen Tilt",
+						"type": "slider",
+						"default": -6,
+						"min": -45,
+						"max": 45,
+						"step": 0.5,
+						"unit": "\u00b0",
+						"description": "Tilt the top of the screen toward (negative) or away from (positive) the camera."
+					},
+					{
+						"id": "screenEmissive",
+						"label": "Screen Brightness",
+						"type": "slider",
+						"default": 1.0,
+						"min": 0.4,
+						"max": 2.0,
+						"step": 0.05,
+						"description": "How brightly the screen self-illuminates in the dark stage."
+					}
+				]
+			},
+			{
+				"label": "Stage Lights",
+				"fields": [
+					{
+						"id": "spotCount",
+						"label": "Spotlight Count",
+						"type": "slider",
+						"default": 3,
+						"min": 1,
+						"max": 5,
+						"step": 1
+					},
+					{
+						"id": "spotColor",
+						"label": "Spotlight Color",
+						"type": "color",
+						"default": "#bcd2ff"
+					},
+					{
+						"id": "spotColor2",
+						"label": "Spotlight Accent Color",
+						"type": "color",
+						"default": "#ffb88a",
+						"description": "Alternating spotlights use this second hue for a two-tone cinematic wash."
+					},
+					{
+						"id": "spotIntensity",
+						"label": "Spotlight Intensity",
+						"type": "slider",
+						"default": 1.8,
+						"min": 0.3,
+						"max": 4.0,
+						"step": 0.05
+					},
+					{
+						"id": "spotWidth",
+						"label": "Spotlight Width",
+						"type": "slider",
+						"default": 0.7,
+						"min": 0.25,
+						"max": 1.4,
+						"step": 0.05,
+						"description": "Half-width of the volumetric cones."
+					},
+					{
+						"id": "sweepSpeed",
+						"label": "Sweep Speed",
+						"type": "slider",
+						"default": 0.12,
+						"min": 0,
+						"max": 0.6,
+						"step": 0.01,
+						"description": "How fast the spotlights cross the stage. 0 holds them still."
+					}
+				]
+			},
+			{
+				"label": "Atmosphere",
+				"fields": [
+					{
+						"id": "particleDensity",
+						"label": "Particle Density",
+						"type": "slider",
+						"default": 0.9,
+						"min": 0,
+						"max": 2.0,
+						"step": 0.05,
+						"description": "Drifting dust caught in the beams. 0 clears the air."
+					},
+					{
+						"id": "floorReflection",
+						"label": "Floor Reflection",
+						"type": "slider",
+						"default": 0.45,
+						"min": 0,
+						"max": 1.0,
+						"step": 0.02,
+						"description": "Strength of the screen's reflection pooling on the stage floor."
+					},
+					{
+						"id": "accentColor",
+						"label": "Accent Glow Color",
+						"type": "color",
+						"default": "#7fa6ff",
+						"description": "Soft additive halo behind the screen + floor pool tint."
+					}
+				]
+			},
+			{
+				"label": "Camera",
+				"fields": [
+					{
+						"id": "cameraDrift",
+						"label": "Camera Drift",
+						"type": "slider",
+						"default": 0.5,
+						"min": 0,
+						"max": 1.5,
+						"step": 0.05,
+						"description": "Amplitude of the slow autonomous camera movement."
+					},
+					{
+						"id": "parallaxStrength",
+						"label": "Mouse Parallax",
+						"type": "slider",
+						"default": 0.5,
+						"min": 0,
+						"max": 1.2,
+						"step": 0.02
+					},
+					{
+						"id": "revealDuration",
+						"label": "Reveal Duration",
+						"type": "slider",
+						"default": 1.6,
+						"min": 0.2,
+						"max": 4.0,
+						"step": 0.1,
+						"unit": "s",
+						"description": "How long the screen takes to fade + scale into view on load."
+					}
+				]
+			},
+			{
+				"label": "Stage Tone",
+				"fields": [
+					{
+						"id": "bgTone",
+						"label": "Background Tone",
+						"type": "color",
+						"default": "#080a12"
+					},
+					{
+						"id": "floorTone",
+						"label": "Floor Tone",
+						"type": "color",
+						"default": "#0c0e18"
+					}
+				]
+			},
+			{
+				"label": "Typography",
+				"fields": [
+					{
+						"id": "headingFontFamily",
+						"label": "Heading Font",
+						"type": "font",
+						"default": "Inherit",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					}
+				]
+			}
+		]
+	}
+}

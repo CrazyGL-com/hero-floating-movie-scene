@@ -1,0 +1,68 @@
+{
+	"name": "@crazygl/hero-floating-movie-scene",
+	"version": "0.1.1",
+	"description": "Floating Movie Scene — Your product demo presented like a launch trailer: a floating screen drifts on a dark 3D stage while volumetric spotlights sweep across it, dust hangs in the beams, and a soft reflection pools on… A customizable CrazyGL animated hero section — WebGL, React, drop-in.",
+	"license": "Apache-2.0",
+	"type": "module",
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./metadata.json": "./metadata.json",
+		"./style.css": "./style.css"
+	},
+	"files": [
+		"dist",
+		"metadata.json",
+		"style.css",
+		"LICENSE"
+	],
+	"dependencies": {
+		"@crazygl/core": "^0.1.1",
+		"three": "^0.184.0"
+	},
+	"peerDependencies": {
+		"react": ">=18"
+	},
+	"author": "ybouane",
+	"homepage": "https://crazygl.com/hero/floating-movie-scene",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/crazygl-com/hero-floating-movie-scene.git"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"keywords": [
+		"three",
+		"3d",
+		"cinematic",
+		"screen",
+		"video",
+		"spotlight",
+		"volumetric",
+		"product",
+		"launch",
+		"saas",
+		"floating-movie-scene",
+		"crazygl",
+		"hero",
+		"hero-section",
+		"webgl",
+		"react",
+		"animation",
+		"ui",
+		"landing-page",
+		"interactive",
+		"frontend",
+		"component",
+		"canvas"
+	],
+	"bugs": {
+		"url": "https://github.com/crazygl-com/hero-floating-movie-scene/issues"
+	}
+}
